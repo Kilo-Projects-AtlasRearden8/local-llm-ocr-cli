@@ -22,13 +22,13 @@ class Config:
         model=None,
         prompt=None,
         timeout=DEFAULT_TIMEOUT,
-        output_dir=DEFAULT_OUTPUT_DIR,
+        output_dir=None,
     ):
         self.base_url = base_url or os.environ.get("LLM_OCR_BASE_URL") or DEFAULT_BASE_URL
         self.model = model or os.environ.get("LLM_OCR_MODEL") or DEFAULT_MODEL
         self.prompt = prompt or os.environ.get("LLM_OCR_PROMPT") or DEFAULT_PROMPT
         self.timeout = timeout
-        self.output_dir = output_dir
+        self.output_dir = output_dir or os.environ.get("LLM_OCR_OUTPUT_DIR") or DEFAULT_OUTPUT_DIR
 
     @property
     def endpoint(self) -> str:
